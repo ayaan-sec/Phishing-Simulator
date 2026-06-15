@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Dashboard - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-graduation-cap"></i> Your Training Status</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Emails Received</h5>
+            <div class="value">{{ stats.total_emails_received }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Click Rate</h5>
+            <div class="value">{{ "%.1f"|format(stats.click_rate) }}%</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h5>Submission Rate</h5>
+            <div class="value">{{ "%.1f"|format(stats.submission_rate) }}%</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 style="margin: 0;"><i class="fas fa-info-circle"></i> Training Information</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    This platform is designed to help organizations conduct security awareness training through simulated phishing campaigns. 
+                    Your goal is to learn how to identify phishing emails and avoid falling for social engineering tactics.
+                </p>
+                <p class="text-muted mb-0">
+                    <strong>Remember:</strong> Always verify the sender's email address, hover over links before clicking, and contact IT if you're unsure about an email.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

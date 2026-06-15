@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Create Template - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-plus"></i> Create Email Template</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-9">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Template Name *</label>
+                        <input class="form-control" type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="category">Category</label>
+                        <select class="form-select" id="category" name="category">
+                            <option value="custom">Custom</option>
+                            <option value="bank">Bank</option>
+                            <option value="hr">HR</option>
+                            <option value="it">IT Support</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="sender_name">From Name</label>
+                        <input class="form-control" type="text" id="sender_name" name="sender_name" placeholder="e.g., Bank Security Team">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="sender_email">From Email</label>
+                        <input class="form-control" type="email" id="sender_email" name="sender_email" placeholder="e.g., security@bank.com">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="subject">Subject *</label>
+                        <input class="form-control" type="text" id="subject" name="subject" required placeholder="Email subject line">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="body">Email Body *</label>
+                        <textarea class="form-control" id="body" name="body" rows="10" required placeholder="Email content&#10;Use {{first_name}} for employee name"></textarea>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-check"></i> Create Template
+                        </button>
+                        <a href="{{ url_for('template.list_templates') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 style="margin: 0;"><i class="fas fa-info-circle"></i> Variables</h6>
+            </div>
+            <div class="card-body">
+                <p class="small">Use these variables in your template:</p>
+                <ul class="small">
+                    <li><code>{{first_name}}</code> - Employee first name</li>
+                    <li><code>{{last_name}}</code> - Employee last name</li>
+                    <li><code>{{email}}</code> - Employee email</li>
+                    <li><code>{{company}}</code> - Company name</li>
+                    <li><code>{{department}}</code> - Department</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

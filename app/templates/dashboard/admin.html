@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-chart-line"></i> Admin Dashboard</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Total Campaigns</h5>
+            <div class="value">{{ stats.total_campaigns }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Active Campaigns</h5>
+            <div class="value" style="color: #28a745;">{{ stats.active_campaigns }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Total Employees</h5>
+            <div class="value">{{ stats.total_employees }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Emails Sent</h5>
+            <div class="value">{{ stats.total_sent_emails }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 style="margin: 0;"><i class="fas fa-list"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('campaign.create_campaign') }}" class="btn btn-primary me-2">
+                    <i class="fas fa-plus"></i> Create Campaign
+                </a>
+                <a href="{{ url_for('template.create_template') }}" class="btn btn-secondary me-2">
+                    <i class="fas fa-envelope"></i> Create Template
+                </a>
+                <a href="{{ url_for('dashboard.analytics') }}" class="btn btn-info">
+                    <i class="fas fa-chart-bar"></i> View Analytics
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

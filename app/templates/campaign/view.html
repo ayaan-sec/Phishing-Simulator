@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Campaign: {{ campaign.name }} - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h2>{{ campaign.name }}</h2>
+        <p class="text-muted">{{ campaign.description }}</p>
+    </div>
+    <div class="col-md-4 text-end">
+        {% if campaign.status == 'draft' %}
+        <button class="btn btn-success" onclick="sendCampaign()">
+            <i class="fas fa-paper-plane"></i> Send Campaign
+        </button>
+        {% elif campaign.status == 'active' %}
+        <button class="btn btn-warning" onclick="pauseCampaign()">
+            <i class="fas fa-pause"></i> Pause
+        </button>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Status</h5>
+            <div class="value">
+                {% if campaign.status == 'active' %}
+                <span class="badge bg-success">Active</span>
+                {% elif campaign.status == 'draft' %}
+                <span class="badge bg-warning">Draft</span>
+                {% else %}
+                <span class="badge bg-secondary">{{ campaign.status }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Sent</h5>
+            <div class="value">{{ stats.total_sent }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Opened</h5>
+            <div class="value">{{ stats.total_opened }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <h5>Clicked</h5>
+            <div class="value">{{ stats.total_clicked }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-lg-4">
+        <div class="stat-card">
+            <h5>Open Rate</h5>
+            <div class="value">{{ "%.1f"|format(stats.open_rate) }}%</div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="stat-card">
+            <h5>Click Rate</h5>
+            <div class="value">{{ "%.1f"|format(stats.click_rate) }}%</div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="stat-card">
+            <h5>Submission Rate</h5>
+            <div class="value">{{ "%.1f"|format(stats.submission_rate) }}%</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h6 style="margin: 0;"><i class="fas fa-list"></i> Recipient Tracking</h6>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Opened</th>
+                    <th>Clicked</th>
+                    <th>Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tracking %}
+                <tr>
+                    <td>{{ t.email_address }}</td>
+                    <td>
+                        {% if t.credentials_submitted %}
+                        <span class="badge bg-danger">Fell for it</span>
+                        {% elif t.clicked %}
+                        <span class="badge bg-warning">Clicked</span>
+                        {% elif t.opened %}
+                        <span class="badge bg-info">Opened</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>{% if t.opened %}<i class="fas fa-check" style="color:green;"></i>{% else %}<i class="fas fa-times" style="color:#ccc;"></i>{% endif %}</td>
+                    <td>{% if t.clicked %}<i class="fas fa-check" style="color:green;"></i>{% else %}<i class="fas fa-times" style="color:#ccc;"></i>{% endif %}</td>
+                    <td>{% if t.credentials_submitted %}<i class="fas fa-check" style="color:green;"></i>{% else %}<i class="fas fa-times" style="color:#ccc;"></i>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function sendCampaign() {
+    if (confirm('Are you sure you want to send this campaign to all target employees?')) {
+        fetch('{{ url_for("campaign.send_campaign", campaign_id=campaign.id) }}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                alert('Campaign sent to ' + data.total_sent + ' employees');
+                location.reload();
+            } else {
+                alert('Error: ' + data.error);
+            }
+        });
+    }
+}
+
+function pauseCampaign() {
+    if (confirm('Pause this campaign?')) {
+        fetch('{{ url_for("campaign.pause_campaign", campaign_id=campaign.id) }}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error: ' + data.error);
+            }
+        });
+    }
+}
+</script>
+{% endblock %}

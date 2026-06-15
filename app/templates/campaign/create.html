@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Create Campaign - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-plus"></i> Create Campaign</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Campaign Name *</label>
+                        <input class="form-control" type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="template_id">Email Template *</label>
+                        <select class="form-select" id="template_id" name="template_id" required>
+                            <option value="">Select a template...</option>
+                            {% for template in templates %}
+                            <option value="{{ template.id }}">{{ template.name }} ({{ template.category }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Target Departments</label>
+                        <div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="target_departments" value="Sales">
+                                <label class="form-check-label">Sales</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="target_departments" value="IT">
+                                <label class="form-check-label">IT</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="target_departments" value="HR">
+                                <label class="form-check-label">HR</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="target_departments" value="Finance">
+                                <label class="form-check-label">Finance</label>
+                            </div>
+                        </div>
+                        <small class="text-muted">Leave unchecked to target all employees</small>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-check"></i> Create Campaign
+                        </button>
+                        <a href="{{ url_for('campaign.list_campaigns') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 style="margin: 0;"><i class="fas fa-lightbulb"></i> Tips</h6>
+            </div>
+            <div class="card-body">
+                <p class="small">
+                    <strong>1. Choose a template</strong> - Start with a realistic template like bank login or HR document
+                </p>
+                <p class="small">
+                    <strong>2. Target departments</strong> - You can target specific departments or all employees
+                </p>
+                <p class="small">
+                    <strong>3. Set up landing page</strong> - Add a landing page to capture credentials after creation
+                </p>
+                <p class="small mb-0">
+                    <strong>4. Send campaign</strong> - Activate the campaign to send to employees
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

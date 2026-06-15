@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Template - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-edit"></i> Edit Template</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-9">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Template Name *</label>
+                        <input class="form-control" type="text" id="name" name="name" value="{{ template.name }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="2">{{ template.description or '' }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="sender_name">From Name</label>
+                        <input class="form-control" type="text" id="sender_name" name="sender_name" value="{{ template.sender_name or '' }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="sender_email">From Email</label>
+                        <input class="form-control" type="email" id="sender_email" name="sender_email" value="{{ template.sender_email or '' }}">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="subject">Subject *</label>
+                        <input class="form-control" type="text" id="subject" name="subject" value="{{ template.subject }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="body">Email Body *</label>
+                        <textarea class="form-control" id="body" name="body" rows="10" required>{{ template.body }}</textarea>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-check"></i> Save Changes
+                        </button>
+                        <a href="{{ url_for('template.list_templates') }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

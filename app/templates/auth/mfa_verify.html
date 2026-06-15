@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Verify MFA - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center" style="margin-top: 60px;">
+    <div class="col-md-5">
+        <div class="card">
+            <div class="card-header text-center">
+                <h5 style="margin: 0;"><i class="fas fa-lock"></i> Multi-Factor Authentication</h5>
+            </div>
+            <div class="card-body" style="padding: 30px;">
+                <p class="text-muted mb-4">Enter the 6-digit code from your authenticator app:</p>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <input class="form-control form-control-lg text-center" type="text" name="token" placeholder="000000" maxlength="6" inputmode="numeric" required autofocus>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100" type="submit">
+                        <i class="fas fa-check"></i> Verify
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

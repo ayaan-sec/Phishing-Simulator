@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Campaign - Phishing Simulator{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="fas fa-edit"></i> Edit Campaign</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label" for="name">Campaign Name *</label>
+                        <input class="form-control" type="text" id="name" name="name" value="{{ campaign.name }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="description">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ campaign.description or '' }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label" for="landing_page_id">Landing Page</label>
+                        <select class="form-select" id="landing_page_id" name="landing_page_id">
+                            <option value="">Select a landing page...</option>
+                            {% for page in landing_pages %}
+                            <option value="{{ page.id }}" {% if campaign.landing_page_id == page.id %}selected{% endif %}>{{ page.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-check"></i> Save Changes
+                        </button>
+                        <a href="{{ url_for('campaign.view_campaign', campaign_id=campaign.id) }}" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
